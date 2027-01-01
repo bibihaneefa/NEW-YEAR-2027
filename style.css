@@ -1,0 +1,75 @@
+* { margin: 0;
+   padding: 0; 
+   box-sizing: border-box; }
+
+body {
+  background: linear-gradient(#070b24, #1e1b4b 40%, #4c1d5f 75%, #9d4b6c);
+  color: #fdf3e1;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.moon {
+  position: absolute;
+  top: 6%; right: 8%;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  box-shadow: -22px 12px 0 0 #ffe9b0;
+  filter: drop-shadow(0 0 22px #ffe9b0);
+}
+
+header, section, footer { position: relative; max-width: 900px; margin: auto; padding: 48px 20px; }
+header { min-height: 100vh; display: grid; align-content: center; }
+
+h1 { font: 400 clamp(3rem, 11vw, 6.5rem) "Great Vibes", cursive; }
+.year {
+  font-size: clamp(7rem, 30vw, 16rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(100deg, #f7c66b, #fff4cf, #e9a23b, #fff4cf, #f7c66b);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+@keyframes shine { to { background-position: 300%; } }
+
+.wish { font-style: italic; font-size: 1.6rem; }
+h2 { font: 400 2.8rem "Great Vibes", cursive; margin-bottom: 28px; color: #ffd98a; }
+
+#months { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+article { border-top: 1px solid #ffd98a66; padding-top: 16px; }
+article h3 { color: #ffd98a; margin-bottom: 6px; }
+
+input, button {
+  font: inherit;
+  padding: 12px 22px;
+  margin: 6px;
+  border-radius: 40px;
+  border: 1px solid #ffd98a;
+}
+input { background: #ffffff18; color: inherit; width: min(100%, 360px); }
+button { background: #ffd98a; color: #1e1b4b; font-weight: 700; cursor: pointer; }
+
+.lantern {
+  position: fixed;
+  bottom: -120px;
+  max-width: 180px;
+  padding: 24px 18px;
+  border-radius: 45% 45% 20% 20%;
+  background: linear-gradient(#ffb347, #ffe29a);
+  color: #4a1d0f;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  box-shadow: 0 0 45px #ffb347;
+  pointer-events: none;
+  animation: rise 11s ease-in forwards;
+}
+@keyframes rise { to { transform: translate(60px, -125vh) scale(.5); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .year { animation: none; } }
